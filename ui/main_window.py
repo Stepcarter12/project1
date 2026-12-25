@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMenu,
     QMessageBox,
+    QStyle,
     QToolBar,
     QToolButton,
     QVBoxLayout,
@@ -107,7 +108,7 @@ class MainWindow(QMainWindow):
         self._update_graph_stats()
 
     def _build_shared_actions(self) -> None:
-        self.act_generate = QAction("Sinh đồ thị ngẫu nhiên...", self)
+        self.act_generate = QAction("Sinh đồ thị", self)
         self.act_generate.setShortcut(QKeySequence("Ctrl+G"))
         self.act_generate.setToolTip("Sinh đồ thị mẫu (Random, Tree, DAG, Grid, Complete) — Ctrl+G")
         self.act_generate.triggered.connect(self._on_generate_graph)
@@ -162,7 +163,7 @@ class MainWindow(QMainWindow):
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.dock_log)
         self.splitDockWidget(self.dock_state, self.dock_log, Qt.Orientation.Horizontal)
 
-        self.resizeDocks([self.dock_pseudocode], [410], Qt.Orientation.Horizontal)
+        self.resizeDocks([self.dock_pseudocode], [430], Qt.Orientation.Horizontal)
         self.resizeDocks([self.dock_pseudocode, self.dock_table], [310, 290], Qt.Orientation.Vertical)
         self.resizeDocks([self.dock_state], [210], Qt.Orientation.Vertical)
         self.resizeDocks([self.dock_state, self.dock_log], [460, 560], Qt.Orientation.Horizontal)
@@ -222,17 +223,17 @@ class MainWindow(QMainWindow):
         mode_group = QActionGroup(self)
         mode_group.setExclusive(True)
 
-        self.act_select = QAction("Chọn / Di chuyển (1)", self, checkable=True)
+        self.act_select = QAction("Chọn (1)", self, checkable=True)
         self.act_select.setShortcut(QKeySequence("1"))
         self.act_select.setToolTip("Chế độ chọn, kéo đỉnh và uốn cong cạnh (Phím 1).")
         self.act_select.triggered.connect(lambda: self._switch_edit_mode(CanvasMode.SELECT))
 
-        self.act_add_node = QAction("Thêm đỉnh (2)", self, checkable=True)
+        self.act_add_node = QAction("Đỉnh (2)", self, checkable=True)
         self.act_add_node.setShortcut(QKeySequence("2"))
         self.act_add_node.setToolTip("Click vào vùng trống để thêm đỉnh mới (Phím 2).")
         self.act_add_node.triggered.connect(lambda: self._switch_edit_mode(CanvasMode.ADD_NODE))
 
-        self.act_add_edge = QAction("Nối cạnh (3)", self, checkable=True)
+        self.act_add_edge = QAction("Cạnh (3)", self, checkable=True)
         self.act_add_edge.setShortcut(QKeySequence("3"))
         self.act_add_edge.setToolTip("Kéo từ đỉnh u sang đỉnh v để nối cạnh (Phím 3).")
         self.act_add_edge.triggered.connect(lambda: self._switch_edit_mode(CanvasMode.ADD_EDGE))
@@ -261,7 +262,7 @@ class MainWindow(QMainWindow):
         toolbar.addAction(self.act_generate)
 
         self.layout_btn = QToolButton(self)
-        self.layout_btn.setText("Auto-Layout")
+        self.layout_btn.setText("Layout")
         self.layout_btn.setToolTip("Tự động sắp xếp tọa độ đỉnh (Circular hoặc Force-Directed)")
         self.layout_btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         layout_menu = QMenu(self.layout_btn)
@@ -272,7 +273,7 @@ class MainWindow(QMainWindow):
         self.layout_btn.setMenu(layout_menu)
         toolbar.addWidget(self.layout_btn)
 
-        self.act_clear = QAction("Xóa đồ thị", self)
+        self.act_clear = QAction("Xóa", self)
         self.act_clear.setToolTip("Xóa toàn bộ đỉnh và cạnh hiện tại")
         self.act_clear.triggered.connect(self._on_clear_graph)
         toolbar.addAction(self.act_clear)
@@ -280,19 +281,24 @@ class MainWindow(QMainWindow):
         toolbar.addSeparator()
 
         self.cmb_algorithm = QComboBox(self)
+        self.cmb_algorithm.setMaximumWidth(260)
         for algo in self._algorithms:
             self.cmb_algorithm.addItem(algo.name)
         self.cmb_algorithm.setToolTip("Chọn thuật toán đồ thị để mô phỏng từng bước")
         self.cmb_algorithm.currentIndexChanged.connect(self._on_algorithm_changed)
         toolbar.addWidget(self.cmb_algorithm)
 
-        self.act_run = QAction("▶ Chạy thuật toán", self)
+        self.act_run = QAction(
+            self.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay),
+            "Chạy (F5)",
+            self,
+        )
         self.act_run.setShortcut(QKeySequence("F5"))
         self.act_run.setToolTip("Chạy mô phỏng thuật toán đang chọn (F5)")
         self.act_run.triggered.connect(self._on_run_algorithm)
         toolbar.addAction(self.act_run)
 
-        self.act_edit_mode = QAction("✎ Chỉnh sửa đồ thị", self)
+        self.act_edit_mode = QAction("Chỉnh sửa", self)
         self.act_edit_mode.setToolTip("Thoát chế độ mô phỏng để tiếp tục chỉnh sửa đồ thị")
         self.act_edit_mode.setEnabled(False)
         self.act_edit_mode.triggered.connect(self._exit_simulation)
@@ -350,7 +356,7 @@ class MainWindow(QMainWindow):
         self.pseudocode_panel.set_pseudocode(algo.pseudocode)
         self.playback_bar.set_total_steps(len(self._steps))
         self.statusBar().showMessage(
-            f"Đang mô phỏng {algo.name} ({len(self._steps)} bước). Nhấn 'Chỉnh sửa đồ thị' để quay lại vẽ.",
+            f"Đang mô phỏng {algo.name} ({len(self._steps)} bước). Nhấn 'Chỉnh sửa' trên thanh công cụ để quay lại vẽ.",
             5000,
         )
 

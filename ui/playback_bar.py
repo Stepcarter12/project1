@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QPushButton,
     QSlider,
+    QStyle,
     QWidget,
 )
 
@@ -58,9 +59,10 @@ class PlaybackBar(QFrame):
         self.btn_prev.setFixedWidth(38)
         self.btn_prev.clicked.connect(self.go_prev)
 
-        self.btn_play = QPushButton("▶ Phát", self)
+        self.btn_play = QPushButton(" Phát", self)
+        self.btn_play.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay))
         self.btn_play.setToolTip("Chạy / Tạm dừng mô phỏng")
-        self.btn_play.setFixedWidth(96)
+        self.btn_play.setFixedWidth(104)
         self.btn_play.clicked.connect(self.toggle_play)
 
         self.btn_next = QPushButton(">", self)
@@ -166,7 +168,8 @@ class PlaybackBar(QFrame):
         if self._current_index >= self._total_steps - 1:
             self.set_step(0)
         self._playing = True
-        self.btn_play.setText("⏸ Tạm dừng")
+        self.btn_play.setText(" Tạm dừng")
+        self.btn_play.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_MediaPause))
         self._update_interval()
         self._timer.start()
         self.playing_changed.emit(True)
@@ -175,7 +178,8 @@ class PlaybackBar(QFrame):
         if self._playing:
             self._playing = False
             self._timer.stop()
-            self.btn_play.setText("▶ Phát")
+            self.btn_play.setText(" Phát")
+            self.btn_play.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay))
             self.playing_changed.emit(False)
 
     def toggle_play(self) -> None:

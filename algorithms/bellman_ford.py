@@ -18,12 +18,12 @@ class BellmanFordAlgorithm(BaseAlgorithm):
     supports_target = True
     pseudocode = [
         "procedure BellmanFord(G, start):",
-        "    dist[v] ← ∞, parent[v] ← None; dist[start] ← 0",
+        "    dist ← ∞, parent ← None; dist[start] ← 0",
         "    for i ← 1 to |V| - 1:",
         "        updated ← False",
         "        for each edge (u, v, w) in E:",
         "            if dist[u] ≠ ∞ and dist[u] + w < dist[v]:",
-        "                dist[v] ← dist[u] + w; parent[v] ← u; updated ← True",
+        "                dist[v] ← dist[u] + w; parent[v] ← u",
         "        if not updated: break",
         "    for each edge (u, v, w) in E:",
         "        if dist[u] ≠ ∞ and dist[u] + w < dist[v]:",
@@ -126,14 +126,14 @@ class BellmanFordAlgorithm(BaseAlgorithm):
                         f"[Lượt {pass_idx}] Relax cạnh {edge_tag}: "
                         f"dist[{self.label_of(graph, v)}] = {self.format_number(dist[v])} (< {old_str}).",
                         code_line=6,
-                        pass_info=[f"Lượt {pass_idx}/{max_passes}", edge_tag, "Cập nhật ✓"],
+                        pass_info=[f"Lượt {pass_idx}/{max_passes}", edge_tag, "Đã cập nhật"],
                     )
 
             if not updated:
                 record(
                     f"Lượt {pass_idx} không còn cạnh nào cải thiện được khoảng cách -> dừng sớm vòng lặp.",
                     code_line=7,
-                    pass_info=[f"Lượt {pass_idx}/{max_passes}", "Hội tụ sớm ✓"],
+                    pass_info=[f"Lượt {pass_idx}/{max_passes}", "Hội tụ sớm"],
                 )
                 break
 
@@ -177,21 +177,21 @@ class BellmanFordAlgorithm(BaseAlgorithm):
                     f"Hoàn thành Bellman-Ford! Đường đi ngắn nhất tới {self.label_of(graph, target_node)}: "
                     f"{path_str} (tổng trọng số = {self.format_number(dist[target_node])}).",
                     code_line=11,
-                    pass_info=["Hoàn thành ✓", f"Tổng = {self.format_number(dist[target_node])}"],
+                    pass_info=["Hoàn thành", f"Tổng = {self.format_number(dist[target_node])}"],
                 )
             else:
                 record(
                     f"Hoàn thành Bellman-Ford! Không tồn tại đường đi từ {self.label_of(graph, start_node)} "
                     f"đến {self.label_of(graph, target_node)}.",
                     code_line=11,
-                    pass_info=["Hoàn thành ✓", "Không có đường đi"],
+                    pass_info=["Hoàn thành", "Không có đường đi"],
                 )
         else:
             record(
                 f"Hoàn thành Bellman-Ford! Không có chu trình âm, đã tính xong khoảng cách ngắn nhất từ "
                 f"{self.label_of(graph, start_node)}.",
                 code_line=11,
-                pass_info=["Hoàn thành ✓", "Không có chu trình âm"],
+                pass_info=["Hoàn thành", "Không có chu trình âm"],
             )
 
         return steps

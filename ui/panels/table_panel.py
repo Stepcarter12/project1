@@ -16,13 +16,13 @@ from PySide6.QtWidgets import (
 )
 
 COLUMN_LABELS: dict[str, str] = {
-    "dist": "Khoảng cách (dist)",
-    "parent": "Đỉnh cha (parent)",
+    "dist": "Khoảng cách",
+    "parent": "Đỉnh cha",
     "visited": "Đã thăm",
-    "order": "Thứ tự thăm",
-    "key": "Trọng số (key)",
+    "order": "Thứ tự",
+    "key": "Trọng số",
     "in_mst": "Thuộc MST",
-    "root": "Đại diện (DSU)",
+    "root": "Tập (DSU)",
 }
 
 
@@ -77,6 +77,10 @@ class TablePanel(QWidget):
         self.table.setRowCount(len(sorted_ids))
         self.table.setColumnCount(len(headers))
         self.table.setHorizontalHeaderLabels(headers)
+        self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
+        self.table.setColumnWidth(0, 56)
+        for col_i in range(1, len(headers)):
+            self.table.horizontalHeader().setSectionResizeMode(col_i, QHeaderView.ResizeMode.Stretch)
 
         bold_font = QFont("Segoe UI", 9, QFont.Weight.Bold)
         if self._dark_mode:

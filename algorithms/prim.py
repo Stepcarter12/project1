@@ -19,16 +19,16 @@ class PrimAlgorithm(BaseAlgorithm):
     supports_target = False
     pseudocode = [
         "procedure Prim(G, start):",
-        "    key[v] ← ∞, parent[v] ← None, inMST[v] ← False",
-        "    key[start] ← 0; MinHeap.push((0, start))",
-        "    while MinHeap is not empty:",
-        "        (w, u) ← MinHeap.pop()",
+        "    key ← ∞, parent ← None, inMST ← False",
+        "    key[start] ← 0; Heap.push((0, start))",
+        "    while Heap is not empty:",
+        "        (w, u) ← Heap.pop()",
         "        if inMST[u]: continue",
-        "        inMST[u] ← True; add edge (parent[u], u) to MST",
-        "        for each neighbor (v, weight) of u:",
+        "        inMST[u] ← True; add (parent[u], u)",
+        "        for each (v, weight) of u:",
         "            if not inMST[v] and weight < key[v]:",
         "                key[v] ← weight; parent[v] ← u",
-        "                MinHeap.push((key[v], v))",
+        "                Heap.push((key[v], v))",
         "    return MST",
     ]
 

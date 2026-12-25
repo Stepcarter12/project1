@@ -11,7 +11,7 @@ class PseudocodePanel(QWidget):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.setMinimumWidth(340)
+        self.setMinimumWidth(360)
         self._lines: list[str] = []
         self._active_line: int = -1
         self._dark_mode: bool = True
@@ -25,7 +25,7 @@ class PseudocodePanel(QWidget):
         layout.addWidget(self._hint)
 
         self.list_widget = QListWidget(self)
-        self.list_widget.setFont(QFont("Consolas", 10))
+        self.list_widget.setFont(QFont("Consolas", 9))
         self.list_widget.setSelectionMode(QListWidget.SelectionMode.NoSelection)
         self.list_widget.setSpacing(2)
         layout.addWidget(self.list_widget)

@@ -48,14 +48,14 @@ class KruskalAlgorithm(BaseAlgorithm):
     supports_target = False
     pseudocode = [
         "procedure Kruskal(G):",
-        "    Khởi tạo DSU: mỗi đỉnh v là một tập rời nhau {v}",
-        "    Sắp xếp danh sách cạnh E theo trọng số tăng dần",
-        "    MST ← ∅",
+        "    Khởi tạo DSU: mỗi đỉnh v là {v}",
+        "    Sắp xếp cạnh E theo w tăng dần",
+        "    MST ← {}",
         "    for each edge (u, v, w) in sorted E:",
-        "        if DSU.find(u) ≠ DSU.find(v):",
-        "            DSU.union(u, v); MST.add((u, v, w))",
+        "        if find(u) ≠ find(v):",
+        "            union(u, v); MST.add((u, v, w))",
         "        else:",
-        "            Bỏ qua cạnh (u, v) vì tạo thành chu trình",
+        "            Loại cạnh (tạo chu trình)",
         "    return MST",
     ]
 

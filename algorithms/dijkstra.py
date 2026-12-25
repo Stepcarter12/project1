@@ -19,16 +19,16 @@ class DijkstraAlgorithm(BaseAlgorithm):
     supports_target = True
     pseudocode = [
         "procedure Dijkstra(G, start):",
-        "    dist[v] ← ∞, parent[v] ← None, visited[v] ← False",
-        "    dist[start] ← 0; MinHeap.push((0, start))",
-        "    while MinHeap is not empty:",
-        "        (d, u) ← MinHeap.pop()",
+        "    dist ← ∞, parent ← None, visited ← False",
+        "    dist[start] ← 0; Heap.push((0, start))",
+        "    while Heap is not empty:",
+        "        (d, u) ← Heap.pop()",
         "        if visited[u]: continue",
         "        visited[u] ← True",
-        "        for each neighbor (v, w) of u:",
-        "            if not visited[v] and dist[u] + w < dist[v]:",
-        "                dist[v] ← dist[u] + w; parent[v] ← u",
-        "                MinHeap.push((dist[v], v))",
+        "        for each (v, w) of u:",
+        "            if not visited[v] and d + w < dist[v]:",
+        "                dist[v] ← d + w; parent[v] ← u",
+        "                Heap.push((dist[v], v))",
         "    return dist, parent",
     ]
 

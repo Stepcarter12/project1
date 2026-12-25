@@ -84,11 +84,27 @@ class StatePanel(QWidget):
                 widget.setParent(None)
                 widget.deleteLater()
 
+    @staticmethod
+    def _hint_for_structure(structure_name: str) -> str:
+        lower = structure_name.lower()
+        if "dsu" in lower:
+            return "Hiển thị các tập hợp đỉnh rời nhau (Union-Find) đang được gộp dần tạo cây khung."
+        if "relaxation" in lower or "bellman" in lower:
+            return "Theo dõi lượt duyệt cạnh và trạng thái tối ưu khoảng cách của Bellman-Ford."
+        if "stack" in lower:
+            return "Ngăn xếp LIFO: ô tô xanh dương ở cuối là đỉnh được lấy ra tiếp theo."
+        if "min-heap" in lower:
+            return "Hàng đợi ưu tiên: ô tô xanh dương ở đầu có khoảng cách/trọng số nhỏ nhất."
+        if "queue" in lower:
+            return "Hàng đợi FIFO: ô tô xanh dương ở đầu là đỉnh được lấy ra tiếp theo."
+        return "Hiển thị trạng thái cấu trúc dữ liệu phụ trợ của thuật toán ở bước hiện tại."
+
     def update_state(self, structure_name: str, structure_data: list[Any]) -> None:
         self._last_name = structure_name
         self._last_data = list(structure_data)
         title = structure_name if structure_name else "Cấu trúc dữ liệu"
         self.lbl_title.setText(f"{title}  ({len(structure_data)} phần tử)")
+        self._hint.setText(self._hint_for_structure(title))
         self._clear_chips()
 
         muted_color = "#64748B" if self._dark_mode else "#64748B"
@@ -126,7 +142,8 @@ class StatePanel(QWidget):
         self._last_name = ""
         self._last_data = None
         self.lbl_title.setText("Cấu trúc dữ liệu: (Chưa chạy)")
+        self._hint.setText(self._hint_for_structure(""))
         self._clear_chips()
-        lbl = QLabel("Chọn thuật toán ở thanh công cụ rồi bấm '▶ Chạy thuật toán' (F5).", self._container)
+        lbl = QLabel("Chọn thuật toán ở thanh công cụ rồi bấm 'Chạy (F5)'.", self._container)
         lbl.setStyleSheet("color: #64748B; font-style: italic; font-size: 12px;")
         self._chips_layout.addWidget(lbl)
